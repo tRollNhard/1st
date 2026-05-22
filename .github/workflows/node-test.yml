@@ -10,6 +10,7 @@ on:
       - 'server/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'Motivate/**'
       - '.github/workflows/node-test.yml'
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - 'server/**'
       - 'package.json'
       - 'package-lock.json'
+      - 'Motivate/**'
       - '.github/workflows/node-test.yml'
 
 jobs:
@@ -40,3 +42,12 @@ jobs:
       - name: Run node:test suite
         run: node --test *.test.js
         working-directory: server
+
+      - name: Install Motivate deps
+        run: npm ci --ignore-scripts
+        working-directory: Motivate
+
+      - name: Smoke-require Motivate dependencies
+        run: |
+          node -e "require('uuid'); require('node-cron'); require('googleapis');"
+        working-directory: Motivate
